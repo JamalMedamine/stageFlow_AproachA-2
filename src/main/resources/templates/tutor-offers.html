@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mes offres | StageFlow Lite</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="container"><div th:replace="~{fragments :: flash}"></div>
+    <div class="page-heading"><div><p class="eyebrow">ESPACE ENTREPRISE</p><h1>Mes offres</h1>
+        <p>Publiez des offres et suivez les candidatures reçues.</p></div>
+        <a class="button" th:href="@{/tuteur/offres/nouvelle}">Créer une offre</a></div>
+    <p class="muted" th:if="${#lists.isEmpty(offres)}">Aucune offre pour le moment.</p>
+    <section class="cards">
+        <article class="card" th:each="offre : ${offres}">
+            <div class="card-top"><span class="tag" th:text="${@statusText.offer(offre.status)}">Statut</span>
+                <a class="small-link" th:href="@{/historique/OFFER/{id}(id=${offre.id})}">Historique</a></div>
+            <h2 th:text="${offre.title}">Titre</h2>
+            <p class="muted" th:text="|${offre.department} · ${offre.location} · ${offre.durationWeeks} semaines|"></p>
+            <p th:if="${offre.refusalReason}" class="notice error" th:text="|Motif du refus : ${offre.refusalReason}|"></p>
+            <p th:text="|Postes attribués : ${offre.assignedPositions} / ${offre.positions}|"></p>
+            <div class="actions">
+                <a class="button secondary" th:href="@{/tuteur/offres/{id}/candidatures(id=${offre.id})}">Candidatures</a>
+                <a th:if="${offre.status.name() == 'DRAFT'}" class="button secondary"
+                   th:href="@{/tuteur/offres/{id}/modifier(id=${offre.id})}">Modifier</a>
+                <form th:if="${offre.status.name() == 'DRAFT'}" th:action="@{/tuteur/offres/{id}/soumettre(id=${offre.id})}" method="post">
+                    <button type="submit">Soumettre à validation</button></form>
+            </div>
+        </article>
+    </section>
+</main></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header">
+    <a class="brand" th:href="@{/}">StageFlow <span>Lite</span></a>
+    <nav aria-label="Navigation principale">
+        <a th:if="${#authorization.expression('hasRole(''STUDENT'')')}" th:href="@{/etudiant/offres}">Offres</a>
+        <a th:if="${#authorization.expression('hasRole(''STUDENT'')')}" th:href="@{/etudiant/candidatures}">Mes candidatures</a>
+        <a th:if="${#authorization.expression('hasRole(''TUTOR'')')}" th:href="@{/tuteur/offres}">Mes offres</a>
+        <a th:if="${#authorization.expression('hasRole(''MANAGER'')')}" th:href="@{/responsable/tableau-de-bord}">Tableau de bord</a>
+    </nav>
+    <div class="account">
+        <span th:text="${#authentication.name}">Compte</span>
+        <form th:action="@{/logout}" method="post"><button class="link-button" type="submit">Déconnexion</button></form>
+    </div>
+</header>
+<div th:fragment="flash">
+    <p class="notice success" th:if="${success}" th:text="${success}" role="status"></p>
+    <p class="notice error" th:if="${message}" th:text="${message}" role="alert"></p>
+</div>
+</body>
+</html>

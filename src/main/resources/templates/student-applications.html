@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mes candidatures | StageFlow Lite</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="container"><div th:replace="~{fragments :: flash}"></div>
+    <div class="page-heading"><div><p class="eyebrow">ESPACE ÉTUDIANT</p><h1>Mes candidatures</h1>
+        <p>Suivez les réponses des entreprises et confirmez votre stage.</p></div>
+        <a class="button secondary" th:href="@{/etudiant/offres}">Parcourir les offres</a></div>
+    <p class="muted" th:if="${#lists.isEmpty(candidatures)}">Vous n'avez pas encore candidaté.</p>
+    <section class="cards">
+        <article class="card" th:each="c : ${candidatures}">
+            <div class="card-top"><span class="tag" th:text="${@statusText.application(c.status)}">Statut</span>
+                <a class="small-link" th:href="@{/historique/APPLICATION/{id}(id=${c.id})}">Historique</a></div>
+            <h2 th:text="${c.offer.title}">Offre</h2>
+            <p class="muted" th:text="|${c.offer.company} · ${c.offer.location}|"></p>
+            <h3>Lettre de motivation</h3><p class="letter" th:text="${c.coverLetter}"></p>
+            <div class="actions" th:if="${c.status.name() == 'SELECTED'}">
+                <form th:action="@{/etudiant/candidatures/{id}/accepter(id=${c.id})}" method="post">
+                    <button type="submit">Accepter le stage</button></form>
+                <form th:action="@{/etudiant/candidatures/{id}/retirer(id=${c.id})}" method="post">
+                    <button class="danger" type="submit">Retirer</button></form>
+            </div>
+            <form th:if="${c.status.name() != 'SELECTED' and c.status.name() != 'ACCEPTED' and c.status.name() != 'WITHDRAWN'}"
+                  th:action="@{/etudiant/candidatures/{id}/retirer(id=${c.id})}" method="post">
+                <button class="secondary" type="submit">Retirer ma candidature</button></form>
+            <p class="notice success" th:if="${c.status.name() == 'ACCEPTED'}">Stage accepté.</p>
+        </article>
+    </section>
+</main></body></html>

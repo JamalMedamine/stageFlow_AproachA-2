@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offre | StageFlow Lite</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="container narrow">
+    <a class="small-link" th:href="@{/tuteur/offres}">← Retour aux offres</a>
+    <h1 th:text="${offerId == null ? 'Créer une offre' : 'Modifier l’offre'}"></h1>
+    <p>Les nouvelles offres sont enregistrées en brouillon.</p>
+    <form class="form-card" th:action="${action}" th:object="${form}" method="post">
+        <div class="field-error" th:if="${#fields.hasErrors('*')}" role="alert">Vérifiez les champs signalés.</div>
+        <label for="title">Titre</label><input id="title" th:field="*{title}" required maxlength="160">
+        <span class="field-error" th:errors="*{title}"></span>
+        <label for="description">Description</label><textarea id="description" th:field="*{description}" rows="5" required maxlength="4000"></textarea>
+        <span class="field-error" th:errors="*{description}"></span>
+        <label for="department">Filière ciblée</label><select id="department" th:field="*{department}" required>
+            <option value="">Choisir une filière</option><option value="Informatique">Informatique</option><option value="Marketing">Marketing</option></select>
+        <span class="field-error" th:errors="*{department}"></span>
+        <div class="form-row"><div><label for="durationWeeks">Durée (semaines)</label><input id="durationWeeks" type="number" th:field="*{durationWeeks}" min="1" max="52" required></div>
+            <div><label for="positions">Nombre de postes</label><input id="positions" type="number" th:field="*{positions}" min="1" max="100" required></div></div>
+        <label for="location">Lieu</label><input id="location" th:field="*{location}" required maxlength="120">
+        <button type="submit">Enregistrer le brouillon</button>
+    </form>
+</main></body></html>

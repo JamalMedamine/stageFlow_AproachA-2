@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Action impossible | StageFlow Lite</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="container narrow"><div class="notice error" role="alert" th:text="${message}">Action impossible.</div>
+    <a class="button secondary" th:href="@{/}">Retour à l'accueil</a>
+</main></body></html>

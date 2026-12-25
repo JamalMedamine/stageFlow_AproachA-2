@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offres de stage | StageFlow Lite</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: flash}"></div>
+    <div class="page-heading"><div><p class="eyebrow">ESPACE ÉTUDIANT</p><h1>Offres de stage</h1>
+        <p>Les offres publiées dans votre filière.</p></div>
+        <a class="button secondary" th:href="@{/etudiant/candidatures}">Mes candidatures</a></div>
+    <form class="filters" th:action="@{/etudiant/offres}" method="get">
+        <div><label for="q">Mot-clé</label><input id="q" name="q" th:value="${q}" placeholder="Titre, entreprise, description"></div>
+        <div><label for="lieu">Lieu</label><input id="lieu" name="lieu" th:value="${lieu}" placeholder="Ville"></div>
+        <button type="submit">Rechercher</button>
+    </form>
+    <p class="muted" th:if="${#lists.isEmpty(offres)}">Aucune offre ne correspond à votre recherche.</p>
+    <section class="cards">
+        <article class="card offer-card" th:each="offre : ${offres}">
+            <div class="card-top"><span class="tag published">Publiée</span><span class="muted" th:text="${offre.company}">Entreprise</span></div>
+            <h2 th:text="${offre.title}">Titre</h2><p th:text="${offre.description}">Description</p>
+            <dl class="facts"><div><dt>Lieu</dt><dd th:text="${offre.location}"></dd></div>
+                <div><dt>Durée</dt><dd th:text="|${offre.durationWeeks} semaines|"></dd></div>
+                <div><dt>Postes libres</dt><dd th:text="${offre.positions - offre.assignedPositions}"></dd></div></dl>
+            <form th:if="${!postulees.contains(offre.id)}" th:action="@{/etudiant/offres/{id}/candidater(id=${offre.id})}" method="post">
+                <label th:for="|lettre-${offre.id}|">Lettre de motivation</label>
+                <textarea th:id="|lettre-${offre.id}|" name="lettre" maxlength="4000" required rows="3"></textarea>
+                <button type="submit">Candidater</button>
+            </form>
+            <p class="notice" th:if="${postulees.contains(offre.id)}">Vous avez déjà candidaté à cette offre.</p>
+        </article>
+    </section>
+</main></body></html>

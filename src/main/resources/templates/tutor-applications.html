@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Candidatures reçues | StageFlow Lite</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="container"><a class="small-link" th:href="@{/tuteur/offres}">← Retour aux offres</a>
+    <h1>Candidatures reçues</h1><p class="muted">Offre n° <span th:text="${offreId}"></span></p>
+    <p class="muted" th:if="${#lists.isEmpty(candidatures)}">Aucune candidature reçue.</p>
+    <section class="cards">
+        <article class="card" th:each="c : ${candidatures}">
+            <div class="card-top"><span class="tag" th:text="${@statusText.application(c.status)}">Statut</span>
+                <a class="small-link" th:href="@{/historique/APPLICATION/{id}(id=${c.id})}">Historique</a></div>
+            <h2 th:text="${c.studentUsername}">Étudiant</h2>
+            <h3>Lettre de motivation</h3><p class="letter" th:text="${c.coverLetter}"></p>
+            <div class="actions" th:if="${c.status.name() == 'SUBMITTED'}">
+                <form th:action="@{/tuteur/candidatures/{id}/statut(id=${c.id})}" method="post">
+                    <input type="hidden" name="statut" value="IN_REVIEW"><button type="submit">Mettre en étude</button></form></div>
+            <div class="actions" th:if="${c.status.name() == 'IN_REVIEW'}">
+                <form th:action="@{/tuteur/candidatures/{id}/statut(id=${c.id})}" method="post">
+                    <input type="hidden" name="statut" value="SELECTED"><button type="submit">Retenir</button></form>
+                <form th:action="@{/tuteur/candidatures/{id}/statut(id=${c.id})}" method="post">
+                    <input type="hidden" name="statut" value="REJECTED"><button class="danger" type="submit">Refuser</button></form>
+            </div>
+        </article>
+    </section>
+</main></body></html>

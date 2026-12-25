@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tableau de bord | StageFlow Lite</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="container"><div th:replace="~{fragments :: flash}"></div>
+    <div class="page-heading"><div><p class="eyebrow">RESPONSABLE DE FILIÈRE</p><h1>Tableau de bord</h1>
+        <p>Suivi des offres et du placement dans votre filière.</p></div></div>
+    <section class="metrics" aria-label="Indicateurs">
+        <article class="metric"><span>Brouillons</span><strong th:text="${dashboard.draftCount}">0</strong></article>
+        <article class="metric"><span>Offres soumises</span><strong th:text="${dashboard.submittedCount}">0</strong></article>
+        <article class="metric"><span>Offres publiées</span><strong th:text="${dashboard.publishedCount}">0</strong></article>
+        <article class="metric"><span>Offres pourvues</span><strong th:text="${dashboard.filledCount}">0</strong></article>
+        <article class="metric"><span>Candidatures</span><strong th:text="${dashboard.applicationCount}">0</strong></article>
+        <article class="metric"><span>Taux de placement</span><strong th:text="|${#numbers.formatDecimal(dashboard.placementRate, 1, 1)} %|">0 %</strong>
+            <small th:text="|${dashboard.placedCount} stages acceptés / ${dashboard.studentCount} étudiants|"></small></article>
+    </section>
+    <h2>Offres de la filière</h2>
+    <p class="muted" th:if="${#lists.isEmpty(dashboard.offers)}">Aucune offre pour le moment.</p>
+    <section class="cards">
+        <article class="card" th:each="offre : ${dashboard.offers}">
+            <div class="card-top"><span class="tag" th:text="${@statusText.offer(offre.status)}">Statut</span>
+                <a class="small-link" th:href="@{/historique/OFFER/{id}(id=${offre.id})}">Historique</a></div>
+            <h3 th:text="${offre.title}">Titre</h3>
+            <p class="muted" th:text="|${offre.company} · ${offre.location} · ${offre.durationWeeks} semaines|"></p>
+            <p th:if="${offre.refusalReason}" class="notice error" th:text="|Refus précédent : ${offre.refusalReason}|"></p>
+            <div class="actions" th:if="${offre.status.name() == 'SUBMITTED'}">
+                <form th:action="@{/responsable/offres/{id}/decision(id=${offre.id})}" method="post">
+                    <input type="hidden" name="publier" value="true"><button type="submit">Publier</button></form>
+                <form th:action="@{/responsable/offres/{id}/decision(id=${offre.id})}" method="post" class="inline-form">
+                    <input type="hidden" name="publier" value="false">
+                    <label class="sr-only" th:for="|motif-${offre.id}|">Motif du refus</label>
+                    <input th:id="|motif-${offre.id}|" name="motif" required maxlength="500" placeholder="Motif du refus">
+                    <button class="danger" type="submit">Refuser</button></form>
+            </div>
+        </article>
+    </section>
+</main></body></html>

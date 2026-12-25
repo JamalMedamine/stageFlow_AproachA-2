@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Historique | StageFlow Lite</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><header th:replace="~{fragments :: header}"></header>
+<main class="container narrow"><h1>Historique des changements</h1>
+    <p class="muted" th:if="${#lists.isEmpty(evenements)}">Aucun changement de statut enregistré.</p>
+    <ol class="timeline">
+        <li th:each="e : ${evenements}">
+            <strong th:if="${type == 'OFFER'}" th:text="|${@statusText.offer(T(fr.stageflow.lite.domain.OfferStatus).valueOf(e.oldStatus))} → ${@statusText.offer(T(fr.stageflow.lite.domain.OfferStatus).valueOf(e.newStatus))}|"></strong>
+            <strong th:if="${type == 'APPLICATION'}" th:text="|${@statusText.application(T(fr.stageflow.lite.domain.ApplicationStatus).valueOf(e.oldStatus))} → ${@statusText.application(T(fr.stageflow.lite.domain.ApplicationStatus).valueOf(e.newStatus))}|"></strong>
+            <p th:text="|Par ${e.changedBy} · ${#temporals.format(e.changedAt, 'dd/MM/yyyy HH:mm')}|"></p>
+        </li>
+    </ol>
+    <a class="button secondary" th:href="@{/}">Retour à l'accueil</a>
+</main></body></html>
